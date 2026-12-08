@@ -30,4 +30,4 @@ DPS メーター [BPSR-ZDPS](https://github.com/Blue-Protocol-Source/BPSR-ZDPS)�
 
 **`./check.sh` 通過が完了条件**。中身はソリューションの Release ビルドで、upstream 由来の警告が多いので警告では落とさない。
 描画とパケットの取得はゲーム PC でしか確かめられない。ゲーム PC への配置はゲーム PC への書き込みなので、ユーザーの許可を取ってから行う。
-配布は upstream と同じ `publish.bat` の形（framework-dependent）で、ゲーム PC に .NET 10 Runtime が要る。
+ゲーム PC へは self-contained でビルドして入れる（手順はワークスペースの `zdps-deploy` スキル）。

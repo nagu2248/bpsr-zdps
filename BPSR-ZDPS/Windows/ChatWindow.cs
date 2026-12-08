@@ -969,5 +969,6 @@ namespace BPSR_ZDPS.Windows
         public bool HideStickers { get; set; } = false;
         public List<ChatTabConfig> ChatTabs { get; set; } = [];
         public bool SupportClickthrough {  get; set; } = false;
+        public bool WasOpenedLastSession { get; set; } = false;
     }
 }

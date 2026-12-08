@@ -265,6 +265,7 @@ namespace BPSR_ZDPS
             }
 
             DB.CloseAndSave();
+            Settings.Instance.WindowSettings.ChatWindow.WasOpenedLastSession = ChatWindow.IsOpened;
             Settings.Save();
 
             HotKeyManager.UnregisterAllHotKeys();

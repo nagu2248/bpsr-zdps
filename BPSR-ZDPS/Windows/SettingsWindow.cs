@@ -1019,6 +1019,22 @@ namespace BPSR_ZDPS.Windows
                             ImGui.Indent();
 
                             ImGui.AlignTextToFramePadding();
+                            ImGui.Text("UI Scale: ");
+                            ImGui.SetNextItemWidth(-1);
+                            ImGui.PushStyleColor(ImGuiCol.FrameBgHovered, ImGui.GetColorU32(ImGuiCol.FrameBgHovered, 0.55f));
+                            ImGui.PushStyleColor(ImGuiCol.FrameBgActive, ImGui.GetColorU32(ImGuiCol.FrameBgActive, 0.55f));
+                            if (ImGui.SliderFloat("##UiScale", ref windowSettings.UiScale, 0.75f, 2.5f, $"{(int)MathF.Round(windowSettings.UiScale * 100)}%%"))
+                            {
+                                windowSettings.UiScale = MathF.Round(windowSettings.UiScale * 20) / 20;
+                            }
+                            ImGui.PopStyleColor(2);
+                            ImGui.Indent();
+                            ImGui.BeginDisabled(true);
+                            ImGui.TextWrapped("Scaling for the whole UI, applied on top of the display scale Windows sets for each monitor. 100%% is the default scale.");
+                            ImGui.EndDisabled();
+                            ImGui.Unindent();
+
+                            ImGui.AlignTextToFramePadding();
                             ImGui.Text("Meter Bar Scale: ");
                             ImGui.SetNextItemWidth(-1);
                             ImGui.PushStyleColor(ImGuiCol.FrameBgHovered, ImGui.GetColorU32(ImGuiCol.FrameBgHovered, 0.55f));

@@ -1,3 +1,4 @@
+using BPSR_ZDPS.DataTypes;
 using Hexa.NET.ImGui;
 using Hexa.NET.ImPlot;
 using System.Numerics;
@@ -38,7 +39,10 @@ namespace BPSR_ZDPS
                 return;
             }
 
-            float scale = SelectWindowMonitor(windowName, position != Vector2.Zero ? position : null);
+            // UiScale multiplies the monitor's DPI scale; fonts get the same factor through FontScaleMain
+            float uiScale = Settings.Instance.WindowSettings.UiScale;
+            ImGui.GetStyle().FontScaleMain = uiScale;
+            float scale = SelectWindowMonitor(windowName, position != Vector2.Zero ? position : null) * uiScale;
             if (scale != _scale)
             {
                 ApplyStyleScale(scale);

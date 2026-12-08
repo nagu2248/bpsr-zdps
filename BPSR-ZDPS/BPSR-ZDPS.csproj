@@ -3,7 +3,7 @@
   <PropertyGroup>
     <OutputType Condition="'$(Configuration)' == 'Debug'">Exe</OutputType>
 	<OutputType Condition="'$(Configuration)' == 'Release'">WinExe</OutputType>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>BPSR_ZDPS</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -74,7 +74,6 @@
     <PackageReference Include="Silk.NET.DirectComposition" Version="2.23.0" />
     <PackageReference Include="SixLabors.ImageSharp" Version="3.1.11" />
     <PackageReference Include="System.IO.Hashing" Version="10.0.0" />
-    <PackageReference Include="System.Net.ServerSentEvents" Version="10.0.0" />
     <PackageReference Include="ZLinq" Version="1.5.4" />
   </ItemGroup>
 

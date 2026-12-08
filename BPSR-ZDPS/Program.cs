@@ -428,7 +428,7 @@ namespace BPSR_ZDPS
             {
                 // Japanese character supporting monospace font
                 ff = new FontFile("BPSR_ZDPS.Fonts.BIZUDGothic-Regular.ttf", new GlyphRange(0x3000, 0x9FFF));
-                res = ff.BindToImGui(13.5f, true);
+                res = ff.BindToImGui(13.5f * Settings.Instance.WindowSettings.MeterJapaneseFontScale, true);
 
                 // Chinese Simplified character supporting monospace font
                 ff = new FontFile("BPSR_ZDPS.Fonts.CascadiaNextSC.wght.ttf");
@@ -442,7 +442,7 @@ namespace BPSR_ZDPS
 
                 // Japanese character supporting monospace font
                 ff = new FontFile("BPSR_ZDPS.Fonts.BIZUDGothic-Regular.ttf", new GlyphRange(0x3000, 0x9FFF));
-                res = ff.BindToImGui(13.5f, true);
+                res = ff.BindToImGui(13.5f * Settings.Instance.WindowSettings.MeterJapaneseFontScale, true);
             }
 
             // Chinese Traditional character supporting monospace font

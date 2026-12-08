@@ -1050,6 +1050,23 @@ namespace BPSR_ZDPS.Windows
                             ImGui.EndDisabled();
                             ImGui.Unindent();
 
+                            ImGui.AlignTextToFramePadding();
+                            ImGui.Text("Meter Japanese Font (BIZ UD Gothic) Scale: ");
+                            ImGui.SetNextItemWidth(-1);
+                            ImGui.PushStyleColor(ImGuiCol.FrameBgHovered, ImGui.GetColorU32(ImGuiCol.FrameBgHovered, 0.55f));
+                            ImGui.PushStyleColor(ImGuiCol.FrameBgActive, ImGui.GetColorU32(ImGuiCol.FrameBgActive, 0.55f));
+                            if (ImGui.SliderFloat("##MeterJapaneseFontScale", ref windowSettings.MeterJapaneseFontScale, 0.8f, 1.4f, $"{(int)MathF.Round(windowSettings.MeterJapaneseFontScale * 100)}%%"))
+                            {
+                                windowSettings.MeterJapaneseFontScale = MathF.Round(windowSettings.MeterJapaneseFontScale * 20) / 20;
+                            }
+                            ImGui.PopStyleColor(2);
+                            ImGui.Indent();
+                            ImGui.BeginDisabled(true);
+                            ImGui.TextWrapped("Size of the Japanese font merged into the meter font (U+3000 to U+9FFF), relative to the default. With Japanese as the ZDPS language it draws CJK punctuation, kana and kanji; with other languages the Chinese font takes priority and it only fills the rest. Fullwidth alphanumerics and Korean use other fonts. 100%% is the default scale. Applies after restarting ZDPS.");
+                            ImGui.EndDisabled();
+                            ImGui.Unindent();
+                            ShowRestartRequiredNotice(Settings.Instance.WindowSettings.MeterJapaneseFontScale != windowSettings.MeterJapaneseFontScale, "Meter Japanese Font (BIZ UD Gothic) Scale");
+
                             ImGui.SeparatorText("Integrations");
 
                             if (ImGui.CollapsingHeader("BPTimer##BPTimerScaleSection", ImGuiTreeNodeFlags.DefaultOpen))

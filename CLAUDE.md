@@ -5,8 +5,7 @@
 ## プロジェクトの概要
 
 DPS メーター [BPSR-ZDPS](https://github.com/Blue-Protocol-Source/BPSR-ZDPS)（MIT・C# / .NET 10・Windows 専用。ImGui + D3D11）を
-自分好みに改変して使うための private な写し。GitHub の fork ではない（public の fork は private にできないため）。
-判断の根拠は `/workspace/docs/decisions/zdps-private-fork.md`。
+自分好みに改変して使うための GitHub の fork（`nagu2248/bpsr-zdps`。**public**）。判断の根拠は `/workspace/docs/decisions/zdps-fork.md`。
 
 | ディレクトリ | 内容 |
 |---|---|
@@ -21,8 +20,9 @@ DPS メーター [BPSR-ZDPS](https://github.com/Blue-Protocol-Source/BPSR-ZDPS)�
   upstream は毎日のように更新される（シーズンごとの回避策・ゲームデータの更新）ので、追従の手間を小さく保つのが最優先
 - **改変は新しいファイルへ寄せ、既存のファイルへの変更は呼び出しを足す程度に留める** — upstream の変更と競合する面を減らす。
   書き方は upstream の流儀（命名・ImGui の使い方）に合わせる
-- upstream へ返せる変更（不具合の修正・.NET の更新など）は 1 コミットに閉じておく。PR を出すには public な fork が要るので、
-  出すかどうかはユーザーに確認する（外部送信）
+- upstream へ返せる変更（不具合の修正・.NET の更新など）は 1 コミットに閉じておく。PR を出すかどうかはユーザーに確認する（外部送信）
+- **取り込んだコミットはそのまま公開される**（`merge` が fork へ自動で送る）。ワークスペースの記録・データ・個人情報をコミットに入れない。
+  コミットのメールはこのリポジトリの設定で GitHub の noreply にしてある
 - **ワークスペースの他のリポジトリとデータ 4 層は、このリポジトリにも同梱データにも依存しない**。`BPSR-ZDPS/Data/` は
   ZDPS 自身が使うだけで、ワークスペースの値の根拠にはしない（ルート `CLAUDE.md`「データソースの優先順位」）
 

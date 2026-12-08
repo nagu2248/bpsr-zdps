@@ -222,6 +222,8 @@ public class WindowSettings : ICloneable
     public EventTrackerWindowSettings EventTracker { get; set; } = new();
     public SkillCastTimelineWindowSettings SkillCastTimeline { get; set; } = new();
     public PlayerMetricsWindowSettings PlayerMetrics { get; set; } = new();
+    public float UiScale = 1.0f;
+    public float MeterJapaneseFontScale = 1.0f;
 
     public object Clone()
     {

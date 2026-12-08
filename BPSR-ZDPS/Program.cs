@@ -138,6 +138,8 @@ namespace BPSR_ZDPS
             io.ConfigFlags |= ImGuiConfigFlags.ViewportsEnable;       // Enable Multi-Viewport / Platform Windows
             io.ConfigViewportsNoAutoMerge = true; // If this is false, putting an ImGui window on top of an GLFW window will dock into it even if it's not shown
             io.ConfigViewportsNoTaskBarIcon = false;
+            io.ConfigDpiScaleFonts = true;
+            io.ConfigDpiScaleViewports = true;
 
             LoadFonts();
 
@@ -168,6 +170,7 @@ namespace BPSR_ZDPS
             InitWindows();
 
             Theme.VSDarkTheme();
+            DpiScaling.Initialize(guiContext);
 
             // Windows 11 does not properly update the task bar icon when instructed to, so you have to tell it multiple times
             using (var iconStream = assembly.GetManifestResourceStream(iconAssemblyPath))
@@ -425,7 +428,7 @@ namespace BPSR_ZDPS
             {
                 // Japanese character supporting monospace font
                 ff = new FontFile("BPSR_ZDPS.Fonts.BIZUDGothic-Regular.ttf", new GlyphRange(0x3000, 0x9FFF));
-                res = ff.BindToImGui(13.5f, true);
+                res = ff.BindToImGui(13.5f * Settings.Instance.WindowSettings.MeterJapaneseFontScale, true);
 
                 // Chinese Simplified character supporting monospace font
                 ff = new FontFile("BPSR_ZDPS.Fonts.CascadiaNextSC.wght.ttf");
@@ -439,7 +442,7 @@ namespace BPSR_ZDPS
 
                 // Japanese character supporting monospace font
                 ff = new FontFile("BPSR_ZDPS.Fonts.BIZUDGothic-Regular.ttf", new GlyphRange(0x3000, 0x9FFF));
-                res = ff.BindToImGui(13.5f, true);
+                res = ff.BindToImGui(13.5f * Settings.Instance.WindowSettings.MeterJapaneseFontScale, true);
             }
 
             // Chinese Traditional character supporting monospace font

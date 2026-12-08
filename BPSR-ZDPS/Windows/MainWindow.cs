@@ -218,6 +218,11 @@ namespace BPSR_ZDPS.Windows
                     LastPinnedOpacity = windowSettings.Opacity;
                 }
 
+                if (Settings.Instance.WindowSettings.ChatWindow.WasOpenedLastSession)
+                {
+                    ChatWindow.Open();
+                }
+
                 if (Settings.Instance.External.BPTimerSettings.ExternalBPTimerEnabled)
                 {
                     if (Settings.Instance.External.BPTimerSettings.ExternalBPTimerFieldBossHpReportsEnabled)

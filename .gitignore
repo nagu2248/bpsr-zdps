@@ -362,3 +362,5 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Game images for the chat window, placed when installing (not redistributed)
+BPSR-ZDPS/Data/Images/Chat/

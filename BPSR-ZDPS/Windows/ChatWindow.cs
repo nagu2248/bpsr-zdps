@@ -679,12 +679,15 @@ namespace BPSR_ZDPS.Windows
 
             if (msg.Msg.MsgType == ChitChatMsgType.ChatMsgPictureEmoji)
             {
-                ImGui.TextUnformatted($"[Image({msg.Msg.PictureEmoji.ConfigId})]");
+                if (!ChatImages.DrawSticker(msg.Msg.PictureEmoji.ConfigId))
+                {
+                    ImGui.TextUnformatted($"[Image({msg.Msg.PictureEmoji.ConfigId})]");
+                }
             }
             else if (msg.Msg.MsgType == ChitChatMsgType.ChatMsgTextMessage)
             {
                 ImGui.PushTextWrapPos(0f);
-                ImGui.TextUnformatted(msg.Msg.MsgText);
+                ChatImages.DrawText(msg.Msg.MsgText);
                 if (ImGui.BeginPopupContextItem($"##ChatContextMenu_{msg.SenderId}_{msg.TimeStamp}", ImGuiPopupFlags.MouseButtonLeft))
                 {
                     if (ImGui.MenuItem("Copy Message Text"))
@@ -778,7 +781,7 @@ namespace BPSR_ZDPS.Windows
                 }
 
                 ImGui.PushTextWrapPos(0f);
-                ImGui.TextUnformatted(formatted.ToString());
+                ChatImages.DrawText(formatted.ToString());
                 if (ImGui.BeginPopupContextItem($"##ChatContextMenu_{msg.SenderId}_{msg.TimeStamp}", ImGuiPopupFlags.MouseButtonLeft))
                 {
                     if (ImGui.MenuItem("Copy Message Text"))

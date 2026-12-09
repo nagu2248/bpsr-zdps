@@ -407,6 +407,8 @@ namespace BPSR_ZDPS
             var ff = new FontFile("BPSR_ZDPS.Fonts.NotoSansKR-Regular.ttf", new GlyphRange(0x4E00, 0x9FFF));
             var res = ff.BindToImGui(18.0f, true);
 
+            SystemFallbackFonts.MergeInto(18.0f);
+
             // Setting Segoe to be the default application font (though the other fonts will be used if their glyphs are required)
             ImGui.AddFontDefault(HelperMethods.Fonts["Segoe"].OwnerAtlas);
 

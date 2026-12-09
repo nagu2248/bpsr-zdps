@@ -18,7 +18,7 @@ DPS メーター [BPSR-ZDPS](https://github.com/Blue-Protocol-Source/BPSR-ZDPS)�
 - **`master` が自分の改変版**。upstream は remote `upstream`（push 先は `DISABLE` にしてある）の `upstream/master` で追う
 - **追従は `git fetch upstream` → `upstream/master` を merge**。rebase しない（`origin` へ push 済みの履歴を書き換えることになる）。
   upstream は毎日のように更新される（シーズンごとの回避策・ゲームデータの更新）ので、追従の手間を小さく保つのが最優先
-- **改変は新しいファイルへ寄せ、既存のファイルへの変更は呼び出しを足す程度に留める** — upstream の変更と競合する面を減らす。
+- **改変は新しいファイルにまとめ、既存のファイルへの変更は呼び出しを足す程度に留める** — upstream の変更と競合する面を減らす。
   書き方は upstream の流儀（命名・ImGui の使い方）に合わせる
 - upstream へ返せる変更（不具合の修正・.NET の更新など）は 1 コミットに閉じておく。PR を出すかどうかはユーザーに確認する（外部送信）
 - **取り込んだコミットはそのまま公開される**（`merge` が fork へ自動で送る）。ワークスペースの記録・データ・個人情報をコミットに入れない。
